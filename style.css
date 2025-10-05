@@ -1,0 +1,45 @@
+:root{
+  --bg:#0f172a;
+  --panel:#111827;
+  --accent:#60a5fa;
+  --text:#e5e7eb;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(135deg,#0f172a,#111827);
+  color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;
+  display:flex;align-items:center;justify-content:center;
+}
+#drum-machine{
+  width:100%;max-width:900px;padding:20px;
+}
+.app{
+  background:var(--panel); border:1px solid rgba(255,255,255,.06); border-radius:16px;
+  padding:24px; box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.header h1{font-size:20px;margin:0}
+#display{
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08);
+  padding:10px 14px; border-radius:10px; min-width:160px; text-align:center;
+}
+.grid{
+  display:grid; grid-template-columns:repeat(3, minmax(90px, 1fr)); gap:12px; margin-top:16px;
+}
+.drum-pad{
+  background:#1f2937; border:1px solid rgba(255,255,255,.08); color:var(--text);
+  font-size:24px; border-radius:12px; padding:18px 0; cursor:pointer; text-align:center;
+  transition:transform .05s ease, background .15s ease, box-shadow .15s ease;
+  user-select:none;
+}
+.drum-pad:active, .drum-pad.active{
+  transform:translateY(2px);
+  background:#374151; box-shadow:inset 0 0 0 2px var(--accent);
+}
+.footer{opacity:.75;margin-top:16px;font-size:12px;text-align:right}
+@media (max-width:520px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
